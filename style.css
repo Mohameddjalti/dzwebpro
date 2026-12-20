@@ -1,0 +1,134 @@
+:root {
+  --black: #0b0b0b;
+  --panel: #151515;
+  --gold: #d4af37;
+  --gold-soft: #f7e7a1;
+  --text: #f2f2f2;
+  --muted: #a8a8a8;
+  --line: #2a2a2a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  background: var(--black);
+  color: var(--text);
+  line-height: 1.8;
+}
+a { color: var(--gold); text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+/* header */
+header {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(11,11,11,.95);
+  border-bottom: 1px solid var(--line);
+}
+.nav {
+  max-width: 1100px; margin: auto;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 20px; gap: 12px; flex-wrap: wrap;
+}
+.brand img { height: 56px; width: auto; }
+.nav ul { list-style: none; display: flex; gap: 22px; flex-wrap: wrap; }
+.nav a { color: var(--text); font-size: .98rem; }
+.nav a:hover, .nav a.active { color: var(--gold); }
+
+/* sections */
+section { max-width: 1100px; margin: auto; padding: 70px 20px; }
+h1 { font-size: 2.4rem; line-height: 1.4; margin-bottom: 14px; }
+h2 { font-size: 1.8rem; color: var(--gold); margin-bottom: 18px; }
+h3 { color: var(--gold-soft); margin-bottom: 8px; }
+p + p { margin-top: 10px; }
+.lead { color: var(--muted); font-size: 1.08rem; max-width: 680px; }
+
+/* hero */
+.hero {
+  background:
+    radial-gradient(circle at 80% 20%, rgba(212,175,55,.18), transparent 45%),
+    linear-gradient(160deg, #0b0b0b 0%, #1a1a1a 100%);
+  border-bottom: 1px solid var(--line);
+  padding: 100px 20px;
+}
+.hero-inner { max-width: 1100px; margin: auto; }
+.tag {
+  display: inline-block; border: 1px solid var(--gold); color: var(--gold);
+  padding: 4px 14px; border-radius: 30px; font-size: .9rem; margin-bottom: 18px;
+}
+.btn {
+  display: inline-block; margin-top: 26px; margin-inline-end: 12px;
+  background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+  color: #111; padding: 13px 30px; border-radius: 30px;
+  font-weight: 800; border: none; cursor: pointer; font-size: 1rem;
+}
+.btn.ghost { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
+
+/* cards */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.card {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 16px; padding: 26px;
+}
+.card .icon { font-size: 1.8rem; margin-bottom: 8px; }
+.card .price { color: var(--gold); font-weight: 700; margin-top: 10px; }
+
+/* steps */
+.steps { counter-reset: s; }
+.steps li {
+  list-style: none; position: relative; padding-inline-start: 56px;
+  margin-bottom: 22px; color: var(--muted);
+}
+.steps li::before {
+  counter-increment: s; content: counter(s);
+  position: absolute; inset-inline-start: 0; top: 0;
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--gold); color: #111; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+}
+.steps li strong { color: var(--text); display: block; }
+
+/* form */
+form.contact-form {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 16px; padding: 28px; max-width: 620px;
+  display: grid; gap: 16px;
+}
+label { font-weight: 600; display: block; margin-bottom: 6px; color: var(--gold-soft); }
+input, select, textarea {
+  width: 100%; padding: 12px 14px; background: #0f0f0f;
+  border: 1px solid #333; border-radius: 10px; color: var(--text);
+  font-size: 1rem; font-family: inherit;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
+form.contact-form button {
+  background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+  color: #111; border: none; padding: 14px; border-radius: 10px;
+  font-size: 1.05rem; font-weight: 800; cursor: pointer;
+}
+.hint { font-size: .88rem; color: var(--muted); }
+
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+.box p strong { color: var(--gold-soft); }
+
+/* footer */
+footer {
+  border-top: 1px solid var(--line);
+  text-align: center; padding: 28px 20px; color: var(--muted); font-size: .92rem;
+}
+footer a { color: var(--gold); }
+
+/* whatsapp floating button */
+.wa-float {
+  position: fixed; bottom: 22px; inset-inline-end: 22px; z-index: 30;
+  background: #25d366; color: #fff; padding: 12px 18px; border-radius: 40px;
+  font-weight: 700; box-shadow: 0 6px 18px rgba(0,0,0,.4);
+}
+
+@media (max-width: 640px) {
+  h1 { font-size: 1.8rem; }
+  h2 { font-size: 1.5rem; }
+  .hero { padding: 70px 16px; }
+  section { padding: 50px 16px; }
+  .brand img { height: 46px; }
+  .nav ul { gap: 14px; }
+}
