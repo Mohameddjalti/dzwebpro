@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" role="img" aria-label="dzwebpro">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7e7a1"/>
+      <stop offset="50%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#8a6a12"/>
+    </linearGradient>
+  </defs>
+  <!-- emblem -->
+  <rect x="10" y="14" width="92" height="92" rx="22" fill="#0b0b0b" stroke="url(#gold)" stroke-width="4"/>
+  <text x="56" y="72" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="40" fill="url(#gold)">DZ</text>
+  <path d="M30 88 H82" stroke="url(#gold)" stroke-width="3" stroke-linecap="round"/>
+  <!-- wordmark -->
+  <text x="124" y="68" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="44" fill="url(#gold)" letter-spacing="1">dzwebpro</text>
+  <text x="126" y="92" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#c9c9c9" letter-spacing="3">WEB DESIGN &amp; DEV</text>
+</svg>
