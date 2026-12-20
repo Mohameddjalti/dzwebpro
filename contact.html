@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تواصل | dzwebpro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="brand"><img src="logo.svg" alt="dzwebpro"></a>
+    <ul>
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="services.html">الخدمات</a></li>
+      <li><a href="about.html">من أنا</a></li>
+      <li><a href="contact.html" class="active">تواصل</a></li>
+    </ul>
+  </div>
+</header>
+
+<section>
+  <h2>تواصل معي</h2>
+  <p class="lead">أخبرني عن نشاطك وما تحتاجه، وسأرد عليك في أقرب وقت.</p>
+
+  <form class="contact-form" id="contactForm" style="margin-top:24px">
+    <div>
+      <label for="name">الاسم الكامل</label>
+      <input id="name" required>
+    </div>
+    <div>
+      <label for="activity">اسم النشاط أو العلامة</label>
+      <input id="activity">
+    </div>
+    <div>
+      <label for="service">نوع الخدمة</label>
+      <select id="service">
+        <option>صفحة هبوط</option>
+        <option>موقع تعريفي</option>
+        <option>متجر إلكتروني</option>
+        <option>لست متأكدًا، أحتاج اقتراحًا</option>
+      </select>
+    </div>
+    <div>
+      <label for="details">تفاصيل مختصرة</label>
+      <textarea id="details" rows="4" placeholder="ماذا تبيع أو تقدم؟ وما الذي تريد أن يفعله الزائر في الموقع؟"></textarea>
+    </div>
+    <button type="submit">أرسل عبر واتساب</button>
+    <p class="hint">سيُفتح واتساب برسالة جاهزة تحتوي على بياناتك، فقط اضغط إرسال.</p>
+  </form>
+
+  <div class="box" style="margin-top:28px; max-width:620px">
+    <p><strong>الهاتف والواتساب:</strong> <span dir="ltr">0558 24 53 55</span></p>
+    <p><strong>المنطقة:</strong> الجزائر، والعمل عن بُعد في 69 ولاية</p>
+  </div>
+</section>
+
+<footer>
+  <p>© dzwebpro · محمد أمين · مصمم ومطور مواقع إلكترونية · الجزائر</p>
+</footer>
+
+<a class="wa-float" href="https://wa.me/213558245355" target="_blank" rel="noopener">واتساب</a>
+
+<script>
+  document.getElementById("contactForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const name = document.getElementById("name").value.trim();
+    const activity = document.getElementById("activity").value.trim();
+    const service = document.getElementById("service").value;
+    const details = document.getElementById("details").value.trim();
+    const text = `طلب جديد من dzwebpro:\nالاسم: ${name}\nالنشاط: ${activity || "-"}\nالخدمة: ${service}\nالتفاصيل: ${details || "-"}`;
+    window.open("https://wa.me/213558245355?text=" + encodeURIComponent(text), "_blank", "noopener");
+  });
+</script>
+
+</body>
+</html>
